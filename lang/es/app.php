@@ -15,6 +15,10 @@ return [
         'open_menu' => 'Abrir menú',
     ],
 
+    'toast' => [
+        'close' => 'Cerrar el aviso',
+    ],
+
     'errors' => [
         'code' => 'Error :code',
         'home' => 'Volver al inicio',
