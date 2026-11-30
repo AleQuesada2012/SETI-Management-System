@@ -158,7 +158,7 @@ return [
     'timezone' => 'El campo :attribute debe ser una zona horaria válida.',
     'ulid' => 'El campo :attribute debe ser un ULID válido.',
     'unique' => 'Ya existe un registro con ese valor de :attribute.',
-    'uploaded' => 'No se pudo subir el archivo :attribute.',
+    'uploaded' => 'No se pudo subir el archivo: pesa más de 20 MB o la carga se interrumpió.',
     'uppercase' => 'El campo :attribute debe estar en mayúsculas.',
     'url' => 'El campo :attribute debe ser una URL válida.',
     'uuid' => 'El campo :attribute debe ser un UUID válido.',

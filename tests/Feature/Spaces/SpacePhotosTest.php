@@ -72,6 +72,17 @@ test('files that are not images are rejected', function (UploadedFile $upload) {
     'svg' => fn () => UploadedFile::fake()->createWithContent('logo.svg', '<svg xmlns="http://www.w3.org/2000/svg"/>'),
 ]);
 
+test('a rejected photo shows its error once', function () {
+    $this->actingAs($this->admin);
+
+    $html = Livewire::test('spaces.space-photos', ['space' => $this->space])
+        ->set('photos', [UploadedFile::fake()->create('plano.pdf', 100, 'application/pdf')])
+        ->call('savePhotos')
+        ->html();
+
+    expect(substr_count($html, 'debe ser de tipo'))->toBe(1);
+});
+
 test('an image larger than 10 MB is rejected', function () {
     $big = UploadedFile::fake()->image('enorme.jpg')->size(10 * 1024 + 1);
 

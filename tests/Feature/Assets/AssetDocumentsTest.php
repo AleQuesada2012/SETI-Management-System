@@ -91,6 +91,18 @@ test('common formats are accepted and others are rejected with a Spanish message
     expect($this->asset->files()->count())->toBe(1);
 });
 
+test('a rejected document shows its error once, and an upload PHP cuts off names the 20 MB limit', function () {
+    $this->actingAs($this->admin);
+
+    $html = Livewire::test('assets.asset-documents', ['asset' => $this->asset])
+        ->set('documents', [UploadedFile::fake()->createWithContent('macro.exe', 'MZ')])
+        ->call('saveDocuments')
+        ->html();
+
+    expect(substr_count($html, 'debe ser de tipo'))->toBe(1);
+    expect(__('validation.uploaded'))->toContain('20 MB')->not->toContain(':attribute');
+});
+
 test('a user with permission removes a document after confirming: row and bytes go, and it is audited', function () {
     [$document] = app(AttachAssetFiles::class)->handle($this->admin, $this->asset, AssetFileKind::Document, [invoice('vieja.pdf')]);
     $this->actingAs($this->admin);

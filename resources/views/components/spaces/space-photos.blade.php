@@ -93,7 +93,6 @@ new class extends Component {
                 </div>
                 <flux:description>{{ __('spaces.photos.help', ['max' => AttachSpacePhotos::MAX_PER_UPLOAD]) }}</flux:description>
                 <flux:error name="photos" />
-                <flux:error name="photos.*" />
             </flux:field>
             <flux:button type="submit" variant="primary" icon="arrow-up-tray" class="w-full sm:w-auto" wire:loading.attr="disabled" wire:target="photos,savePhotos" data-test="space-photos-upload">
                 {{ __('spaces.photos.upload') }}
