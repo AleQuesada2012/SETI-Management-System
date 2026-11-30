@@ -51,6 +51,17 @@ test('photos and documents of the same asset stay apart', function () {
     Livewire::test('assets.asset-documents', ['asset' => $this->asset])->assertSee('factura.pdf')->assertDontSee('frente.jpg');
 });
 
+test('a rejected photo shows its error once', function () {
+    $this->actingAs($this->admin);
+
+    $html = Livewire::test('assets.asset-photos', ['asset' => $this->asset])
+        ->set('photos', [UploadedFile::fake()->create('plano.pdf', 100, 'application/pdf')])
+        ->call('savePhotos')
+        ->html();
+
+    expect(substr_count($html, 'debe ser de tipo'))->toBe(1);
+});
+
 test('photos can be seen from the asset by anyone who can view it', function () {
     [$photo] = app(AttachAssetFiles::class)->handle($this->admin, $this->asset, AssetFileKind::Photo, [UploadedFile::fake()->image('frente.jpg', 900, 600)]);
     actingAsRole(SystemRole::Visualizador);

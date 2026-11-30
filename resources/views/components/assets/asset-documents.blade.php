@@ -113,7 +113,6 @@ new class extends Component {
                 </div>
                 <flux:description>{{ __('assets.files.document.help', ['max' => AttachAssetFiles::MAX_PER_UPLOAD]) }}</flux:description>
                 <flux:error name="documents" />
-                <flux:error name="documents.*" />
             </flux:field>
             <flux:button type="submit" variant="primary" icon="arrow-up-tray" class="w-full sm:w-auto" wire:loading.attr="disabled" wire:target="documents,saveDocuments" data-test="asset-documents-upload">
                 {{ __('assets.files.upload') }}
